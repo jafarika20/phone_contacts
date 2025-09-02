@@ -1,4 +1,6 @@
 class My_phone:
     def __init__(self):
-        data=[]
+        self.data=[]
+    def add(self,number,name):
+        self.data.append({"name"=name,"number"=number})
     

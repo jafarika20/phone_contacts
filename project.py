@@ -58,13 +58,33 @@ class phone_contacts:
                     print("number deleted .")
                     break
             else:
-                print(f"not found number of : {user_input}") 
-my_phone =phone_contacts()
+                print(f"not found number of : {user_input}")
+    def show_all(self):
+        whats_show=input("How do you want to choise ? sort_by_name(name) or sort_by_created(late made) or\nreverse_show_sort_by_created(made early) ?\t")
+        def show_sort_by_created(self):
+            for i in self.data:
+                print(f"name: {i["name"]}\t contacts: {i["number"]}")
+                print("-"*30)
+        def reverse_show_sort_by_created(self):
+            for i in self.data[::-1]:
+                print(f"name: {i["name"]}\t contacts: {i["number"]}")
+                print("-"*30)
+        def show_sort_by_name(self):
+            data_name=[]
+            for name in self.data:
+                data_name.append(f"{name["name"]}:\n\t {name["number"]}")
+            print(*sorted(data_name),sep="\n")
+        if "n" in whats_show.lower():
+            show_sort_by_name(self)
+        elif "early"in whats_show.lower():
+            reverse_show_sort_by_created(self)
+        elif "late" in whats_show.lower():
+            show_sort_by_created(self)
+        else :
+            print(f"choises(made early or late made or name) you choise :{whats_show}")
+my_phone=phone_contacts()
 my_phone.add()
 my_phone.add()
-my_phone.search_number("karo")
-my_phone.delete_number()
-my_phone.delete_number()
-my_phone.delete_number()
-my_phone.delete_number()
-print(my_phone.data)
+my_phone.show_all()
+my_phone.show_all()
+my_phone.show_all()
